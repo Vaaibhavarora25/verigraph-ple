@@ -1,0 +1,10 @@
+name: verigraph-ple
+model_api: google-cloud/claude-opus-5-5
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
+env:
+  LOG_LEVEL: "info"
+  VERIGRAPH_MAX_FIX_ROUNDS: "3"
+  VERIGRAPH_MAX_OUTPUT_TOKENS: "32000"
